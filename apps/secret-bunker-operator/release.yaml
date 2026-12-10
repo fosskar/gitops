@@ -1,0 +1,21 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: secret-bunker-operator
+  namespace: flux-system
+spec:
+  interval: 30m
+  targetNamespace: secret-bunker-system
+  install:
+    createNamespace: true
+  chart:
+    spec:
+      chart: secret-bunker-operator
+      version: "0.1.4"
+      sourceRef:
+        kind: HelmRepository
+        name: secret-bunker-operator
+      interval: 1h
+  values:
+    bunker:
+      id: f5acc9539cd4005396400f00c47fcea0e3332a033eecb0c648d54976af886f42
