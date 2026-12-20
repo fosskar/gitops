@@ -11,7 +11,7 @@ in
     # renovate run in another repo could not reach this one.
     onSchedule.renovate = {
       when = {
-        hour = 19;
+        hour = 18;
         minute = 0;
       };
       outputs.effects.renovate = mkEffect {
@@ -42,7 +42,8 @@ in
 
     onSchedule.update-flake-inputs = {
       when = {
-        hour = 3;
+        dayOfWeek = [ "Wed" ];
+        hour = 13;
         minute = 0;
       };
       # nixbot mounts a pushable clone of the effect's commit at
